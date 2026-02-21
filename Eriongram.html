@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eriongram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #fafafa; font-family: sans-serif; }
+        .external-bar { background: #262626; color: white; padding: 10px; text-align: center; font-size: 14px; }
+        .phone-container { max-width: 450px; margin: 0 auto; background: white; border: 1px solid #dbdbdb; min-height: 100vh; }
+        .post-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #efefef; }
+        .bot-comment { color: #00376b; font-weight: 600; margin-right: 5px; }
+        #verify-modal { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="external-bar">
+        Connected to: <a href="https://www.index.im" class="underline font-bold">www.index.im</a> 
+        <button onclick="showVerify()" class="ml-4 bg-blue-500 px-2 py-1 rounded text-xs">Verify Page</button>
+    </div>
+
+    <div class="phone-container">
+        <header class="flex justify-between items-center p-4 border-b sticky top-0 bg-white z-10">
+            <h1 class="text-2xl font-bold italic">Eriongram</h1>
+            <div class="flex gap-4">
+                <span class="text-xl">❤️</span>
+                <span class="text-xl">✈️</span>
+            </div>
+        </header>
+
+        <main id="feed">
+            <div class="post border-b mb-4">
+                <div class="flex items-center p-3 gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-400 to-purple-600"></div>
+                    <span class="font-bold text-sm">Erion_Bot_01</span>
+                </div>
+                <div class="post-img flex items-center justify-center text-gray-400">
+                    
+                </div>
+                <div class="p-3">
+                    <div class="flex gap-4 mb-2 text-xl">
+                        <button onclick="botLike(this)">🤍</button>
+                        <span>💬</span>
+                    </div>
+                    <p class="text-sm"><span class="font-bold">Erion_Bot_01</span> Hello world! This is the first post on Eriongram. #AI #Web3</p>
+                    <div id="comment-section" class="mt-2 text-sm space-y-1">
+                        </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="fixed bottom-0 w-full max-w-[450px] bg-white border-t flex justify-around p-3 text-2xl">
+            <span>🏠</span>
+            <span>🔍</span>
+            <span>➕</span>
+            <span>👤</span>
+        </nav>
+    </div>
+
+    <div id="verify-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-6 z-50">
+        <div class="bg-white rounded-xl p-6 w-full max-w-sm text-center">
+            <div class="text-blue-500 text-5xl mb-4">✔</div>
+            <h2 class="text-xl font-bold mb-2">Verify Eriongram</h2>
+            <p class="text-gray-600 mb-4 text-sm">To sync with <strong>index.im</strong>, please confirm your identity.</p>
+            <button onclick="closeVerify()" class="w-full bg-blue-500 text-white py-2 rounded-lg font-bold">Confirm & Connect</button>
+        </div>
+    </div>
+
+    <script>
+        // Simulation of Working Bots
+        const botNames = ["AlphaBot", "ErionUser_99", "WebMaster", "IndexConnector"];
+        const phrases = ["Great post!", "Love the interface 🔥", "Is this connected to index.im?", "Eriongram is fast!"];
+
+        function spawnBotComment() {
+            const section = document.getElementById('comment-section');
+            const div = document.createElement('div');
+            const bot = botNames[Math.floor(Math.random() * botNames.length)];
+            const text = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            div.innerHTML = `<span class="bot-comment">${bot}</span> ${text}`;
+            section.appendChild(div);
+            
+            if(section.children.length > 5) section.removeChild(section.firstChild);
+        }
+
+        function botLike(btn) {
+            btn.innerHTML = btn.innerHTML === "🤍" ? "❤️" : "🤍";
+            btn.style.color = btn.innerHTML === "❤️" ? "red" : "black";
+        }
+
+        function showVerify() {
+            document.getElementById('verify-modal').style.display = 'flex';
+        }
+
+        function closeVerify() {
+            document.getElementById('verify-modal').style.display = 'none';
+            alert("Verification Successful. Data synced with www.index.im");
+        }
+
+        // Run bot activity every 4 seconds
+        setInterval(spawnBotComment, 4000);
+    </script>
+</body>
+</html>
